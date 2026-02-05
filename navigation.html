@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Navigation</title>
+    <style>
+        /* basic navbar styles */
+        .navbar {
+            background: #222;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+        .brand {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .nav-item { }
+        .nav-link {
+            display: inline-block;
+            padding: 0.45rem 0.75rem;
+            color: #ddd;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.15s, color 0.15s;
+        }
+        .nav-link:hover,
+        .nav-link:focus {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            outline: none;
+        }
+        .nav-link.active {
+            background: #0b84ff;
+            color: #fff;
+        }
+
+        /* small-screen stacking */
+        @media (max-width: 520px) {
+            .navbar { flex-direction: column; align-items: stretch; gap: 0.5rem; }
+            .nav-list { justify-content: space-around; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <a class="brand" href="index.html">My CV</a>
+
+        <ul class="nav-list" role="menubar">
+            <li class="nav-item" role="none">
+                <a class="nav-link" role="menuitem" href="profile.html" id="nav-profile">Profile</a>
+            </li>
+            <li class="nav-item" role="none">
+                <a class="nav-link" role="menuitem" href="index.html" id="nav-index">Index</a>
+            </li>
+            <li class="nav-item" role="none">
+                <a class="nav-link" role="menuitem" href="contact_me.html" id="nav-contact">Contact Me</a>
+            </li>
+        </ul>
+    </nav>
+
+    <script>
+        // mark the current page link with .active
+        (function () {
+            const links = document.querySelectorAll('.nav-link');
+            const path = window.location.pathname.split('/').pop() || 'index.html';
+            links.forEach(a => {
+                const href = a.getAttribute('href').split('/').pop();
+                if (href === path) a.classList.add('active');
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile - My CV</title>
+</head>
+<body>
+    <div id="nav-root"></div>
+
+    <main>
+        <h1>Profile</h1>
+        <p>Your profile content goes here.</p>
+    </main>
+
+    <script>
+    (async function loadNav() {
+        try {
+            const res = await fetch('navigation.html');
+            if (!res.ok) return;
+            const html = await res.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            doc.querySelectorAll('style, link[rel="stylesheet"]').forEach(node => document.head.appendChild(node.cloneNode(true)));
+            const nav = doc.querySelector('nav');
+            if (nav) document.getElementById('nav-root').appendChild(nav.cloneNode(true));
+            doc.querySelectorAll('script').forEach(s => {
+                const script = document.createElement('script');
+                if (s.src) script.src = s.src;
+                else script.textContent = s.textContent;
+                document.body.appendChild(script);
+            });
+        } catch (e) {
+            console.error('Failed to load shared navigation:', e);
+        }
+    })();
+    </script>
+</body>
+</html>
